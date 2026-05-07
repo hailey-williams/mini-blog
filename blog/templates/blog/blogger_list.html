@@ -1,0 +1,11 @@
+<h1>Movie Reviewers</h1>
+
+<ul>
+  {% for blogger in bloggers %}
+    <li>
+      <a href="/blog/blogger/{{ blogger.id }}/">
+          {{ blogger.user.username }}
+      </a>
+    </li>
+  {% endfor %}
+</ul>

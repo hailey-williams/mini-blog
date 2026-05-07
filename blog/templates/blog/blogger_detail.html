@@ -1,0 +1,15 @@
+<h1> Reviewer: {{ blogger.user.username }}</h1>
+
+<p>{{ blogger.bio }}</p>
+
+<h2> Movie Reviews Written</h2>
+
+<ul>
+  {% for blog in blogs %}
+    <li>
+      <a href="/blog/{{ blog.id }}/"> {{ blog.title }}</a>
+    </li>
+  {% endfor %}
+</ul>
+
+<a href="/blog/bloggers/"> Back to Reviewers</a>

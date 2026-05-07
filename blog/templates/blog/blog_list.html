@@ -1,0 +1,48 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+
+<h1>All Movie Reviews</h1>
+
+{% for blog in blogs %}
+    <div>
+
+        <h2>
+            <a href="/blog/{{ blog.id }}/">{{ blog.title }}</a>
+        </h2>
+
+        <p>
+            {{ blog.content|truncatewords:25 }}
+        </p>
+
+        <p>
+            By: {{ blog.author }} <br>
+            {{ blog.created_at }}
+        </p>
+
+        <hr>
+
+    </div>
+{% endfor %}
+
+{% if blogs.has_other_pages %}
+
+  <div style="margin-top:20px;">
+
+    {% if blogs.has_previous %}
+      <a href="?page={{ blogs.previous_page_number }}">⬅ Previous</a>
+    {% endif %}
+
+    <span>
+      Page {{ blogs.number }} of {{ blogs.paginator.num_pages }}
+    </span>
+
+    {% if blogs.has_next %}
+      <a href="?page={{ blogs.next_page_number }}">Next ➡</a>
+    {% endif %}
+
+  </div>
+
+{% endif %}
+
+{% endblock %}
